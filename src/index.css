@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-grunge-black text-neon-green font-mono overflow-x-hidden;
+    /* Basic analogue noise effect */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 150px;
+    background-attachment: fixed;
+  }
+
+  /* Retro Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-grunge-black border-l border-grunge-grey;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-grunge-grey border-2 border-grunge-black;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-magenta;
+  }
+}
+
+@layer components {
+  /* CRT Scanline Overlay */
+  .crt-overlay::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 50;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    @apply animate-flicker;
+  }
+
+  /* Grunge Button Utility */
+  .btn-grunge {
+    @apply relative border-2 border-grunge-grey bg-grunge-dark px-4 py-2 transition-all active:translate-x-1 active:translate-y-1 active:shadow-none hover:border-neon-cyan hover:text-white;
+    box-shadow: 4px 4px 0px 0px theme('colors.grunge-black');
+  }
+
+  .sticker {
+    @apply inline-block px-2 py-1 font-black uppercase text-[10px] transform;
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.5);
+  }
+}
+
+/* Fix for selection colors across browsers */
+::selection {
+  @apply bg-neon-magenta text-white;
+}
